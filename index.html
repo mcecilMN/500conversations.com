@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matt Cecil | 500 Conversations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── Tokens ─────────────────────────────────────────────── */
+    :root {
+      --charcoal:   #2C2C2C;
+      --charcoal-soft: #3D3D3D;
+      --off-white:  #F5F2EE;
+      --warm-white: #FDFCFB;
+      --slate:      #6B82A0;
+      --slate-light:#E8EEF4;
+      --slate-mid:  #4A6580;
+      --rule:       #D8D0C8;
+      --text-body:  #3D3830;
+      --text-muted: #7A7068;
+
+      --font-display: 'Libre Baskerville', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+
+      --max:  900px;
+      --pad:  clamp(1.5rem, 5vw, 4rem);
+    }
+
+    /* ── Reset ───────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--warm-white);
+      color: var(--text-body);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ──────────────────────────────────────────────── */
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+
+    /* ── Nav ─────────────────────────────────────────────────── */
+    nav {
+      padding: 1.75rem var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .nav-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--charcoal);
+      letter-spacing: 0.02em;
+    }
+    .nav-cta {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate-mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--slate);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-cta:hover { color: var(--charcoal); border-color: var(--charcoal); }
+
+    /* ── Hero ────────────────────────────────────────────────── */
+    .hero {
+      padding: clamp(3rem, 8vw, 6rem) var(--pad) clamp(2rem, 6vw, 4rem);
+      max-width: var(--max);
+      margin: 0 auto;
+      border-top: 1px solid var(--rule);
+    }
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--charcoal);
+      max-width: 680px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--slate-mid);
+    }
+    .hero-sub {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      font-weight: 300;
+    }
+
+    /* ── Section base ────────────────────────────────────────── */
+    section {
+      padding: clamp(2.5rem, 6vw, 4.5rem) var(--pad);
+      max-width: var(--max);
+      margin: 0 auto;
+      border-top: 1px solid var(--rule);
+    }
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 2rem;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+      font-weight: 400;
+      color: var(--charcoal);
+      line-height: 1.35;
+      margin-bottom: 1rem;
+    }
+    p {
+      font-size: 1rem;
+      color: var(--text-body);
+      margin-bottom: 1.25rem;
+      max-width: 680px;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Why section — signature element ─────────────────────── */
+    /*
+       The signature element: each of the five reasons is set as
+       a marginal-note layout — a short italic thesis in the left
+       margin, the explanatory prose in the main column.
+       This encodes the structure of the argument visually and
+       gives the page a distinctive scholarly texture that matches
+       Matt's background as a published academic author.
+    */
+    .reasons { display: flex; flex-direction: column; gap: 2.5rem; }
+    .reason {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .reason-thesis {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.9375rem;
+      color: var(--slate-mid);
+      line-height: 1.45;
+      padding-top: 0.15rem;
+      border-left: 2px solid var(--slate-light);
+      padding-left: 1rem;
+    }
+    .reason-body {
+      font-size: 0.9375rem;
+      color: var(--text-body);
+      line-height: 1.75;
+      max-width: 100%;
+    }
+    .reason-body p { font-size: 0.9375rem; max-width: 100%; }
+
+    /* ── Engagement / phases ─────────────────────────────────── */
+    .phases { display: flex; flex-direction: column; gap: 0; margin-top: 2rem; }
+    .phase {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 1.5rem 2rem;
+      padding: 1.75rem 0;
+      border-top: 1px solid var(--rule);
+      align-items: start;
+    }
+    .phase:last-child { border-bottom: 1px solid var(--rule); }
+    .phase-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
+      padding-top: 0.2rem;
+    }
+    .phase-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+    .phase-body {
+      font-size: 0.9375rem;
+      color: var(--text-body);
+      line-height: 1.7;
+      max-width: 100%;
+    }
+    .phase-body p { font-size: 0.9375rem; max-width: 100%; margin-bottom: 0; }
+
+    /* ── Hero photo ──────────────────────────────────────────── */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(15%) contrast(1.04);
+    }
+
+    /* ── About ───────────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .about-text p { font-size: 0.9375rem; }
+
+    /* ── Contact ─────────────────────────────────────────────── */
+    .contact-section {
+      background: var(--charcoal);
+      padding: clamp(3rem, 7vw, 5rem) var(--pad);
+    }
+    .contact-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .contact-section .section-label { color: var(--slate); }
+    .contact-section h2 {
+      color: var(--off-white);
+      max-width: 520px;
+      margin-bottom: 1.25rem;
+    }
+    .contact-section p {
+      color: #B0A89E;
+      font-size: 0.9375rem;
+      max-width: 520px;
+    }
+    .contact-link {
+      display: inline-block;
+      margin-top: 2rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--off-white);
+      text-decoration: none;
+      border-bottom: 1px solid var(--slate);
+      padding-bottom: 3px;
+      transition: border-color 0.2s;
+    }
+    .contact-link:hover { border-color: var(--off-white); }
+
+    /* ── Footer ──────────────────────────────────────────────── */
+    footer {
+      background: var(--charcoal-soft);
+      padding: 1.5rem var(--pad);
+      text-align: center;
+    }
+    footer p {
+      font-size: 0.75rem;
+      color: #7A7068;
+      margin: 0;
+      max-width: 100%;
+    }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 680px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-photo {
+        max-width: 180px;
+        aspect-ratio: 1/1;
+        order: -1;
+      }
+      .reason {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .reason-thesis {
+        border-left: none;
+        border-top: 2px solid var(--slate-light);
+        padding-left: 0;
+        padding-top: 0.75rem;
+      }
+      .phase {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <span class="nav-name">Matt Cecil, Ph.D.</span>
+    <a href="mailto:matt@500conversations.com" class="nav-cta">Get in touch</a>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Executive Leadership Coaching &nbsp;·&nbsp; Deans &amp; Provosts &nbsp;·&nbsp; Regional Comprehensive Universities</p>
+        <h1>The first year determines <em>almost everything.</em> Most new academic leaders navigate it alone.</h1>
+        <p class="hero-sub">I coach newly appointed deans and provosts through the transition that matters most.</p>
+      </div>
+      <img src="cecil_portrait.jpg" alt="Matt Cecil" class="hero-photo">
+    </div>
+  </div>
+
+  <!-- 500 Conversations -->
+  <section id="500conversations">
+    <p class="section-label">500 Conversations</p>
+    <p style="max-width: 640px;">A new provost or dean has roughly 500 individual opportunities in their first year — in faculty senate meetings, hallway conversations, one-on-ones, open forums, and budget briefings — to show up, listen, and earn the trust of the institution they've been hired to lead.</p>
+    <p style="max-width: 640px;">Every one of those conversations is a choice. Show up or retreat. Absorb the heat or avoid it. Speak plainly or retreat into administrative language. The leaders who build lasting credibility make the same choice, over and over, before anyone is keeping score.</p>
+    <p style="max-width: 640px;">Culture is not built by memo. Trust is not established by strategic plan. Both are built face to face, one conversation at a time. That is what the first year is for — and it is what this work is about.</p>
+  </section>
+
+  <!-- Why leaders struggle -->
+  <section id="why">
+    <p class="section-label">Why New Academic Leaders Struggle</p>
+    <p style="margin-bottom: 2.5rem; max-width: 640px;">In twenty-five years of academic leadership — as faculty member, department head, director, dean, and provost — I have watched talented people struggle in roles they were hired to lead. The reasons are almost always the same.</p>
+
+    <div class="reasons">
+
+      <div class="reason">
+        <div class="reason-thesis">The next job is a different job.</div>
+        <div class="reason-body">
+          <p>Faculty succeed through individual expertise and autonomy. Deans succeed by leading others — allocating resources, building teams, managing relationships across a college. Provosts succeed by shaping institutions at scale, with less direct control and far greater political complexity. Each step up requires not just new skills but a fundamental shift in identity. The habits and instincts that made you successful in the previous role will work against you in the new one if you don't examine them.</p>
+        </div>
+      </div>
+
+      <div class="reason">
+        <div class="reason-thesis">Most leaders have never thought carefully about who they want to be.</div>
+        <div class="reason-body">
+          <p>Under pressure, people default to mimicking leaders from their own experience. That's not always wrong. But borrowed leadership is fragile — it cracks when the situation doesn't match the template. The leaders who last are the ones who have done the harder work of finding their own authentic voice.</p>
+        </div>
+      </div>
+
+      <div class="reason">
+        <div class="reason-thesis">The wrong "why" is a reliable predictor of failure.</div>
+        <div class="reason-body">
+          <p>Too many people pursue the next role because they want the title, the authority, or the validation. A sustainable "why" has to be about the institution — its students, its employees, its stakeholders. Leaders who arrive for themselves eventually leave institutions worse than they found them.</p>
+        </div>
+      </div>
+
+      <div class="reason">
+        <div class="reason-thesis">Executive leaders don't do the work. They enable others to do it.</div>
+        <div class="reason-body">
+          <p>The satisfaction you found in your own expertise and your own output — that source of energy is gone. In executive roles, your job is to create the conditions under which other people can be excellent. If you can't find genuine energy in others' successes, the role will drain you, and everyone around you will feel it.</p>
+        </div>
+      </div>
+
+      <div class="reason">
+        <div class="reason-thesis">The career follows the work — not the other way around.</div>
+        <div class="reason-body">
+          <p>Some leaders arrive already planning their next move. The initiatives they champion, the visibility they cultivate — it's more about their CV than about leaving a stronger institution behind. Faculty and staff recognize this quickly, and it destroys trust. The real work — closing a budget gap, developing people, building systems that outlast you — is what earns the next opportunity. Not a performance of impact. The actual thing.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- The Engagement -->
+  <section id="engagement">
+    <p class="section-label">The Engagement</p>
+    <p style="max-width: 640px;">My core engagement is a structured 12-month program built around the natural arc of a first year in a new role. The hard moments are predictable even when the specifics aren't — we work through them before they arrive, and in real time when they do.</p>
+    <p style="max-width: 640px;">I also work with leaders on shorter-term engagements focused on specific challenges — a budget crisis, a faculty governance conflict, a difficult personnel decision, or a leadership transition at any stage. If you're not sure what you need, a conversation is the right place to start.</p>
+
+    <div class="phases">
+
+      <div class="phase">
+        <div class="phase-label">Months 1–3</div>
+        <div>
+          <p class="phase-title">Foundations</p>
+          <p class="phase-body">Before the institution defines you, we define you. This phase focuses on leadership identity — who you are, why you're here, and what the role actually requires. We examine what you're carrying from previous roles, what needs to be set aside, and what your authentic leadership voice looks like in this new context. We also work on reading the institution quickly and accurately: the political landscape, the relationships that matter, the early signals you should trust and the ones you shouldn't.</p>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-label">Months 4–9</div>
+        <div>
+          <p class="phase-title">Navigating the Hard Moments</p>
+          <p class="phase-body">The first budget cycle. A difficult personnel decision. A faculty governance conflict. A cabinet that isn't working. These moments arrive on their own schedule in year one, and they're the moments that reveal and form a leader's character. This phase provides real-time coaching through specific challenges — not generic frameworks, but experienced judgment grounded in having navigated the same situations at multiple institutions.</p>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-label">Months 10–12</div>
+        <div>
+          <p class="phase-title">Taking Stock</p>
+          <p class="phase-body">Year one ends. What did you learn about yourself as a leader? What did you get right, and what would you do differently? What does year two need to look like? This phase is a structured reflection and planning process that consolidates the growth of the first year and establishes a foundation for what comes next.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <p class="section-label">About Matt Cecil</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am currently serving as Interim Provost and Senior Vice Chancellor for Academic Affairs at the University of Wisconsin-Parkside. I have held interim and permanent provost roles at three regional comprehensive universities — institutions enrolling between 4,000 and 16,000 students, facing the enrollment pressures, budget constraints, and workforce challenges that define this sector. I have closed budget shortfalls totaling more than $38 million, merged colleges and divisions, led institutions through COVID, managed presidential transitions, and built student success infrastructure from the ground up. This is not retrospective wisdom. It is what I am doing now.</p>
+        <p>I am also a published scholar. My three books from the University Press of Kansas examine how institutions build and protect their public identities under pressure — work that informs how I think about leadership, communication, and organizational culture.</p>
+        <p>I am not a generic executive coach. I am someone who has done this work, at this level, in this sector — and who has thought carefully about why some leaders thrive and others don't.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <div class="contact-section">
+    <div class="contact-inner">
+      <p class="section-label">Let's Talk</p>
+      <h2>If you've just stepped into a new role — or you're about to — I'd welcome a conversation.</h2>
+      <p>I work with a small number of deans and provosts each year. Engagements are 12 months and begin at the start of a new appointment.</p>
+      <a href="mailto:matt@500conversations.com" class="contact-link">matt@500conversations.com</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Matt Cecil &nbsp;·&nbsp; 500conversations.com &nbsp;·&nbsp; All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
